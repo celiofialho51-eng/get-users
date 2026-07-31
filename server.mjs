@@ -21,11 +21,12 @@ const users = [
 
 http.createServer((request, response) => {
     if (request.url === '/users') {
-    response.writeHead(200, { 'Content-Type': 'application/json' });
-    response.end(JSON.stringify(users));
+        response.setHeader('Access-Control-Allow-Origin', '*');
+        response.writeHead(200, { 'Content-Type': 'application/json' });
+        response.end(JSON.stringify(users));
     } else {
         response.writeHead(404, { 'Content-Type': 'application/json' });
-        response.end(JSON.stringify({ message: 'página não encontrada.'}));
+        response.end(JSON.stringify({ message: 'página não encontrada.' }));
     }
 }).listen(3000);
 
